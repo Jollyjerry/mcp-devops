@@ -1,0 +1,67 @@
+{
+  "dxt_version": "0.1",
+  "name": "ado-jollyroom-internal",
+  "display_name": "Azure DevOps Jollyroom Internal",
+  "version": "0.1.0",
+  "description": "Claude Desktop extension that connects to the internal Jollyroom Azure DevOps MCP gateway.",
+  "long_description": "Installs a local Claude Desktop MCP extension that forwards tool calls to the internal mcp-devops backend running inside the Jollyroom network. The backend wraps Microsoft's official @azure-devops/mcp server and exposes work items, pull requests, builds, pipelines, test plans and wiki content for the Jollyroom org. Users only need access to the internal server URL and the shared bearer token.",
+  "author": {
+    "name": "Jollyroom"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jollyjerry/mcp-devops"
+  },
+  "homepage": "https://github.com/Jollyjerry/mcp-devops",
+  "support": "https://github.com/Jollyjerry/mcp-devops/issues",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "ADO_INTERNAL_MCP_URL": "${user_config.internal_mcp_url}",
+        "ADO_INTERNAL_MCP_AUTH_TOKEN": "${user_config.internal_mcp_auth_token}"
+      }
+    }
+  },
+  "keywords": [
+    "azure-devops",
+    "ado",
+    "mcp",
+    "claude-desktop",
+    "internal",
+    "jollyroom"
+  ],
+  "license": "ISC",
+  "user_config": {
+    "internal_mcp_url": {
+      "type": "string",
+      "title": "Internal MCP URL",
+      "description": "Internal base URL or direct /mcp URL for the mcp-devops backend, for example http://10.201.15.60:3002 or http://10.201.15.60:3002/mcp.",
+      "required": true
+    },
+    "internal_mcp_auth_token": {
+      "type": "string",
+      "title": "Internal MCP bearer token",
+      "description": "Shared bearer token for the internal mcp-devops backend. Required unless backend auth is disabled.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "tools_generated": true
+}
