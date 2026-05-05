@@ -1,0 +1,19 @@
+services:
+  mcp-devops:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mcp-devops
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      NODE_ENV: production
+      MCP_MODE: http
+      HOST: 0.0.0.0
+      PORT: 3000
+      LOG_LEVEL: info
+      ADO_ORG: "Jollyroom"
+      ADO_EMAIL: "${ADO_EMAIL}"
+      ADO_PAT: "${ADO_PAT}"
+      MCP_AUTH_TOKEN: "${MCP_AUTH_TOKEN}"

@@ -1,0 +1,33 @@
+{
+  "name": "mcp-devops",
+  "version": "0.1.0",
+  "description": "Azure DevOps MCP gateway: HTTP/stdio proxy in front of @azure-devops/mcp.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js --http",
+    "ship": "node scripts/ship.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify:remote-mcp": "tsx src/scripts/verifyRemoteMcp.ts",
+    "test": "echo \"No tests yet\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jollyjerry/mcp-devops.git"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@azure-devops/mcp": "latest",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "dotenv": "^17.4.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}

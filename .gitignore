@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.ship
+*.local
+secure/
+.DS_Store
+coverage/
+*.log
+build/
+artifacts/

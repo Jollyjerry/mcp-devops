@@ -1,0 +1,25 @@
+{
+  "inputs": [
+    {
+      "id": "ado_org",
+      "type": "promptString",
+      "description": "Azure DevOps organization name (e.g. 'jollyroom')"
+    },
+    {
+      "id": "ado_pat_b64",
+      "type": "promptString",
+      "description": "Base64 of '<email>:<PAT>'. Generate with: [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('email:pat'))",
+      "password": true
+    }
+  ],
+  "servers": {
+    "ado": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@azure-devops/mcp", "${input:ado_org}", "--authentication", "pat"],
+      "env": {
+        "PERSONAL_ACCESS_TOKEN": "${input:ado_pat_b64}"
+      }
+    }
+  }
+}
